@@ -227,6 +227,15 @@
             "description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%."
           },
           {
+            "name": "includedSources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper."
+          },
+          {
             "name": "excludedSources",
             "in": "query",
             "required": false,
@@ -542,7 +551,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -1069,7 +1078,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -1563,6 +1572,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/PROTECTED_SOURCES_NOT_ALLOWED"
+                    },
+                    {
                       "$ref": "#/components/schemas/TAKER_NOT_AUTHORIZED_FOR_TRADE"
                     },
                     {
@@ -1827,6 +1839,15 @@
               "maximum": 1000000
             },
             "description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%."
+          },
+          {
+            "name": "includedSources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper."
           },
           {
             "name": "excludedSources",
@@ -2144,7 +2165,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -2703,7 +2724,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -3234,6 +3255,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/PROTECTED_SOURCES_NOT_ALLOWED"
+                    },
+                    {
                       "$ref": "#/components/schemas/TAKER_NOT_AUTHORIZED_FOR_TRADE"
                     },
                     {
@@ -3498,6 +3522,15 @@
               "maximum": 1000000
             },
             "description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%."
+          },
+          {
+            "name": "includedSources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper."
           },
           {
             "name": "excludedSources",
@@ -3815,7 +3848,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -4342,7 +4375,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -4836,6 +4869,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/PROTECTED_SOURCES_NOT_ALLOWED"
+                    },
+                    {
                       "$ref": "#/components/schemas/TAKER_NOT_AUTHORIZED_FOR_TRADE"
                     },
                     {
@@ -5100,6 +5136,15 @@
               "maximum": 1000000
             },
             "description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%."
+          },
+          {
+            "name": "includedSources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper."
           },
           {
             "name": "excludedSources",
@@ -5417,7 +5462,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -6099,7 +6144,7 @@
                                   "items": {
                                     "type": "string"
                                   },
-                                  "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                                  "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                                 }
                               },
                               "required": [
@@ -6818,6 +6863,9 @@
                 "schema": {
                   "anyOf": [
                     {
+                      "$ref": "#/components/schemas/PROTECTED_SOURCES_NOT_ALLOWED"
+                    },
+                    {
                       "$ref": "#/components/schemas/TAKER_NOT_AUTHORIZED_FOR_TRADE"
                     },
                     {
@@ -7467,7 +7515,7 @@
                               "items": {
                                 "type": "string"
                               },
-                              "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                              "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                             }
                           },
                           "required": [
@@ -8499,7 +8547,7 @@
                               "items": {
                                 "type": "string"
                               },
-                              "description": "A list of invalid sources present in `excludedSources` request. See `https://api.0x.org/sources?chainId=` with the desired chain's ID for the list of valid sources"
+                              "description": "Unrecognized names supplied in a source filter. See `https://api.0x.org/sources?chainId=` for sources available on a given chain."
                             }
                           },
                           "required": [
@@ -12550,6 +12598,46 @@
             "required": [
               "zid",
               "minSellAmount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "message",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "PROTECTED_SOURCES_NOT_ALLOWED": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "PROTECTED_SOURCES_NOT_ALLOWED"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "zid": {
+                "type": "string",
+                "description": "The unique ZeroEx identifier of the request"
+              },
+              "rejectedSources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "zid",
+              "rejectedSources"
             ],
             "additionalProperties": false
           }

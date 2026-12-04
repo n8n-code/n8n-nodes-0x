@@ -600,6 +600,31 @@ export const swapDescription: INodeProperties[] = [
 			}
 		},
 		{
+			"displayName": "Included Sources",
+			"name": "includedSources",
+			"description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper.",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "includedSources",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Swap"
+					],
+					"operation": [
+						"Swap Allowance Holder Get Price"
+					]
+				}
+			}
+		},
+		{
 			"displayName": "Excluded Sources",
 			"name": "excludedSources",
 			"description": "Liquidity sources e.g. Uniswap_V3, SushiSwap, 0x_RFQ to exclude from the provided quote. See https://api.0x.org/sources?chainId=<chain_id> with the desired chain's ID for a full list of sources. Separate multiple sources with a comma",
@@ -1192,6 +1217,31 @@ export const swapDescription: INodeProperties[] = [
 				"send": {
 					"type": "query",
 					"property": "slippagePpm",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Swap"
+					],
+					"operation": [
+						"Swap Allowance Holder Get Quote"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Included Sources",
+			"name": "includedSources",
+			"description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper.",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "includedSources",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
@@ -1815,6 +1865,31 @@ export const swapDescription: INodeProperties[] = [
 			}
 		},
 		{
+			"displayName": "Included Sources",
+			"name": "includedSources",
+			"description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper.",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "includedSources",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Swap"
+					],
+					"operation": [
+						"Swap Permit 2 Get Price"
+					]
+				}
+			}
+		},
+		{
 			"displayName": "Excluded Sources",
 			"name": "excludedSources",
 			"description": "Liquidity sources e.g. Uniswap_V3, SushiSwap, 0x_RFQ to exclude from the provided quote. See https://api.0x.org/sources?chainId=<chain_id> with the desired chain's ID for a full list of sources. Separate multiple sources with a comma",
@@ -2407,6 +2482,31 @@ export const swapDescription: INodeProperties[] = [
 				"send": {
 					"type": "query",
 					"property": "slippagePpm",
+					"value": "={{ $value }}",
+					"propertyInDotNotation": false
+				}
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"Swap"
+					],
+					"operation": [
+						"Swap Permit 2 Get Quote"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Included Sources",
+			"name": "includedSources",
+			"description": "Comma-separated liquidity sources to use, mutually exclusive with excludedSources. Some sources require team approval. Provide at least one recognized source and at least one non-RFQ source. Unknown names alongside valid sources are reported in issues.invalidSourcesPassed when liquidity is available. When supplying sellAmount for a native wrap or unwrap, any valid list permits the native wrapper.",
+			"default": "",
+			"type": "string",
+			"routing": {
+				"send": {
+					"type": "query",
+					"property": "includedSources",
 					"value": "={{ $value }}",
 					"propertyInDotNotation": false
 				}
