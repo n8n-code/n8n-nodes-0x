@@ -503,7 +503,7 @@ export const gaslessDescription: INodeProperties[] = [
 		{
 			"displayName": "Slippage Ppm",
 			"name": "slippagePpm",
-			"description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%.",
+			"description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). The minimum accepted value is 3000 PPM (30 BPS, or 0.30%). Mutually exclusive with `slippageBps`.",
 			"default": 0,
 			"type": "number",
 			"routing": {
@@ -977,7 +977,7 @@ export const gaslessDescription: INodeProperties[] = [
 		{
 			"displayName": "Slippage Ppm",
 			"name": "slippagePpm",
-			"description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). Mutually exclusive with `slippageBps`. e.g. 3000 PPM = 30 BPS = 0.30%.",
+			"description": "The maximum acceptable slippage of the `buyToken` in parts-per-million (PPM). The minimum accepted value is 3000 PPM (30 BPS, or 0.30%). Mutually exclusive with `slippageBps`.",
 			"default": 0,
 			"type": "number",
 			"routing": {
